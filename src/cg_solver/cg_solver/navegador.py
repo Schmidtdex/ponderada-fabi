@@ -50,9 +50,8 @@ class Navegador(Node):
 
 
 def navegar(no, atraso):
-    no.esperar_servico(no.cli_mover, '/move_command')
-    no.esperar_servico(no.cli_mapa, '/get_map')
-
+    no.cli_mover.wait_for_service()
+    no.cli_mapa.wait_for_service()
     grade = no.obter_grade()
     inicio, alvo = encontrar(grade, 'r'), encontrar(grade, 't')
     if alvo is None:
