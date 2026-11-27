@@ -58,3 +58,34 @@ def ler_csv(arquivo) -> list[list[str]]:
 def salvar_csv(arquivo, grade: list[list[str]]) -> None:
     with open(arquivo, 'w', newline='') as f:
         csv.writer(f, lineterminator='\n').writerows(grade)
+
+
+def vizinhos_no_mapa(mapa: dict[Pos, str]):
+    def vizinhos(pos: Pos) -> list[Pos]:
+        return [v for v in (somar(pos, d) for d in DIRECOES.values()) if mapa.get(v) in ('f', 't')]
+    return vizinhos
+
+
+def mapa_para_grade(mapa: dict[Pos, str]) -> tuple[list[list[str]], Pos]:
+    linhas = [l for l, _ in mapa]
+    colunas = [c for _, c in mapa]
+    l0, c0 = min(linhas), min(colunas)
+    grade = [['b'] * (max(colunas) - c0 + 1) for _ in range(max(linhas) - l0 + 1)]
+    for (l, c), valor in mapa.items():
+        grade[l - l0][c - c0] = valor
+    origem = (-l0, -c0)
+    grade[origem[0]][origem[1]] = 'r'
+    return grade, origem
+
+
+def comparar_com_gabarito(mapa: dict[Pos, str], grade_real: list[list[str]],
+                          deslocamento: Pos) -> tuple[float, float]:
+    acertos = dentro = 0
+    for pos, valor in mapa.items():
+        l, c = somar(pos, deslocamento)
+        if 0 <= l < len(grade_real) and 0 <= c < len(grade_real[l]):
+            dentro += 1
+            real = 'f' if grade_real[l][c] == 'r' else grade_real[l][c]
+            acertos += valor == real
+    total = sum(len(linha) for linha in grade_real)
+    return 100 * acertos / len(mapa), 100 * dentro / total
