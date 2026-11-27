@@ -14,7 +14,7 @@ setup(
     install_requires=['setuptools'],
     zip_safe=True,
     maintainer='schmi',
-    maintainer_email='schmi@todo.todo',
+    maintainer_email='guilherme.schmidt@sou.inteli.edu.br',
     description='Navegação (BFS) e mapeamento (DFS) do labirinto Culling Games',
     license='MIT',
     extras_require={
@@ -24,6 +24,7 @@ setup(
     },
     entry_points={
         'console_scripts': [
+            'navegador = cg_solver.navegador:main',
         ],
     },
 )
